@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BTC NAV Tracker</title>
+    <meta name="description" content="Track daily NAV computed from BTC price over time." />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="data:," />
+
+    <!-- Chart.js via CDN (no build step) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>BTC NAV Tracker</h1>
+          <p class="subtle">
+            Daily indicator built from CoinGecko BTC/USD price.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="btn primary" type="button">
+            更新今天資料
+          </button>
+          <button id="downloadCsvBtn" class="btn" type="button">下載 CSV</button>
+          <button id="clearBtn" class="btn danger" type="button">清空歷史</button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-title">BTC/USD（即時）</div>
+          <div class="card-value" id="btcPrice">—</div>
+          <div class="card-foot" id="btcPriceMeta">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">NAV（USD）</div>
+          <div class="card-value" id="navValue">—</div>
+          <div class="card-foot" id="navMeta">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">公式</div>
+          <div class="mono small">
+            NAV = 717,131 × BTCPrice + 2.25B − 10.6B
+          </div>
+          <div class="card-foot subtle">
+            同一天多次更新會覆蓋當天點（維持日頻率）
+          </div>
+        </div>
+      </section>
+
+      <section class="card ai-card">
+        <div class="row ai-row">
+          <div>
+            <div class="card-title">AI Summary</div>
+            <div class="subtle small">AI-Generated Summary based on recent BTC price & NAV.</div>
+          </div>
+          <div class="ai-badge subtle small" id="aiSummaryBadge">No active signal</div>
+        </div>
+        <div id="aiSummaryBody" class="ai-body subtle small">
+          尚未偵測到明顯訊號。
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="row">
+          <div>
+            <div class="card-title">NAV over time（日頻率）</div>
+            <div class="subtle small" id="seriesMeta">—</div>
+          </div>
+          <div class="row-actions">
+            <label class="toggle">
+              <input id="toggleShowBtc" type="checkbox" />
+              <span>同圖顯示 BTC 價格</span>
+            </label>
+          </div>
+        </div>
+        <canvas id="navChart" class="chart-canvas"></canvas>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div>
+            <div class="card-title">歷史資料</div>
+            <div class="subtle small">
+              資料只存在你的瀏覽器（localStorage）
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="NAV history table">
+            <thead>
+              <tr>
+                <th>日期（UTC）</th>
+                <th class="right">BTC Price (USD)</th>
+                <th class="right">NAV (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="subtle small">
+          Data source: CoinGecko. This is a simple educational dashboard.
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+
